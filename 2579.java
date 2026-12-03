@@ -13,9 +13,23 @@ class Main {
             stairs[i] = Integer.parseInt(br.readLine());
         }
         
-        int[] dp = new int[N + 1];
+        int[] dpConsecutive = new int[N + 1];
+        int[] dpSkipped = new int[N + 1];
         
-        System.out.println(Arrays.toString(stairs));
+        
+        dpConsecutive[1] = stairs[1];
+        dpSkipped[1] = stairs[1];
+        
+        for (int i = 2; i <= N; i++) {
+            int cur = stairs[i];
+            
+            dpConsecutive[i] = cur + dpSkipped[i - 1];
+            dpSkipped[i] = cur + Math.max(dpSkipped[i - 2], dpConsecutive[i - 2]);
+        }
+        
+        
+        System.out.println(Math.max(dpConsecutive[N], dpSkipped[N]));
+        
         
     }
 }
