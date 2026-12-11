@@ -14,46 +14,47 @@ class Main {
         String first = br.readLine();
         int len = first.length();
         
-        Map<Character, Integer> firstMap = new HashMap<>();
-        Set<Character> firstSet = new HashSet<>();
+        int[] firstArr = new int[26];
+        
         
         for (int i = 0; i < len; i++) {
             char cur = first.charAt(i);
             
-            firstMap.put(cur, (firstMap.getOrDefault(cur, 0)) + 1);
-            firstSet.add(cur);
+            firstArr[cur - 'A']++;
         }
+        
         
         for (int i = 0; i < N - 1; i++) {
             String s = br.readLine();
             
-            if (s.length() - len > 1) {
+            if (Math.abs(s.length() - len) > 1) {
                 continue;
             }
             
-            Map<Character, Integer> map = new HashMap<>();
-            Set<Character> set = new HashSet<>();
+            int[] clone = firstArr.clone();
+            
             
             for (int j = 0; j < s.length(); j++) {
                 char cur = s.charAt(j);
                 
-                map.put(cur, (map.getOrDefault(cur, 0)) + 1);
-                set.add(cur);
-                
+                clone[cur - 'A']--;
             }
             
-            // 세가지 경우의 수
+            int diffCount = 0;
             
-            if (s.length() == len) {
-                int diffCount = 0;
-                
-                for (char )
+            for (int a : clone) {
+                diffCount += Math.abs(a);
+            }
+            
+            if (diffCount <= 2) {
+                count++;
             }
             
             
             
         }
         
+        System.out.println(count);
         
     }
 }
